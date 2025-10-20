@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Dessert Modern</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Tombol WhatsApp mengambang */
+    .wa-float {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25D366;
+      color: #fff;
+      border-radius: 50%;
+      text-align: center;
+      font-size: 30px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    .wa-float:hover {
+      background-color: #20b857;
+      transform: scale(1.1);
+    }
+
+    .wa-float img {
+      width: 35px;
+      height: 35px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Selamat Datang di Sweet & Modern Dessert</h1>
+    <p>Nikmati manisnya setiap gigitan ✨</p>
+  </header>
+
+  <section class="product-list">
+    <div class="product-card">
+      <img src="images/strawberry_cheesecake.jpg" alt="Strawberry Cheesecake">
+      <h2>Strawberry Cheesecake</h2>
+      <p>Perpaduan lembut keju dan segarnya stroberi.</p>
+      <span class="price">Rp 30.000</span>
+      <button onclick="showPopup('images/strawberry_cheesecake.jpg', 'Strawberry Cheesecake', 'Perpaduan lembut keju dan segarnya stroberi.', 'Rp 35.000')">Pesan Sekarang</button>
+    </div>
+
+    <div class="product-card">
+      <img src="images/lava.jpg" alt="Chocolate Lava Cake">
+      <h2>Chocolate Lava Cake</h2>
+      <p>Kue cokelat lembut dengan lelehan cokelat di dalamnya.</p>
+      <span class="price">Rp 28.000</span>
+      <button onclick="showPopup('images/lava.jpg', 'Chocolate Lava Cake', 'Kue cokelat lembut dengan lelehan cokelat di dalamnya.', 'Rp 28.000')">Pesan Sekarang</button>
+    </div>
+
+    <div class="product-card">
+      <img src="images/tiramisu.jpg" alt="Tiramisu Cup">
+      <h2>Tiramisu Cup</h2>
+      <p>Kombinasi kopi dan krim mascarpone yang lembut.</p>
+      <span class="price">Rp 25.000</span>
+      <button onclick="showPopup('images/tiramisu.jpg', 'Tiramisu Cup', 'Kombinasi kopi dan krim mascarpone yang lembut.', 'Rp 32.000')">Pesan Sekarang</button>
+    </div>
+  </section>
+
+  <!-- POPUP DETAIL PRODUK -->
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <span class="close" onclick="closePopup()">&times;</span>
+      <img id="popup-img" src="" alt="">
+      <h2 id="popup-title"></h2>
+      <p id="popup-desc"></p>
+      <span id="popup-price" class="price"></span>
+      <a id="wa-link" target="_blank">
+        <button class="order-btn">Pesan via WhatsApp</button>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Sweet & Modern Dessert | Dibuat oleh Intan Mila Hakim 💕</p>
+  </footer>
+
+  <!-- Tombol WhatsApp mengambang -->
+  <a href="https://wa.me/6285338466282?text=Halo%20Sweet%20%26%20Modern%20Dessert%2C%20saya%20ingin%20bertanya%20tentang%20produk%20dessert%20Anda%20🍰"
+     class="wa-float"
+     target="_blank">
+     <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+
+  <script>
+    function showPopup(img, title, desc, price) {
+      document.getElementById("popup-img").src = img;
+      document.getElementById("popup-title").innerText = title;
+      document.getElementById("popup-desc").innerText = desc;
+      document.getElementById("popup-price").innerText = price;
+
+      // Ganti nomor WA kamu di sini 👇
+      let phone = "6285338466282";
+      let message = `Halo, saya ingin memesan ${title} seharga ${price} dari Sweet & Modern Dessert 🍰`;
+      let waLink = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      document.getElementById("wa-link").href = waLink;
+
+      document.getElementById("popup").style.display = "flex";
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+  </script>
+</body>
+</html>
